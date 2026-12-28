@@ -1,0 +1,4 @@
+order_id,actual_weight_kg,cod_expected
+ORD101,0.5,1200
+ORD102,1.0,2500
+ORD103,0.5,800

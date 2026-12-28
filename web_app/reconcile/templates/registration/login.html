@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login | D2C Courier Audit</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+<style>
+    label { color: #e2e8f0; display: block; margin-bottom: 4px; font-size: 0.875rem; }
+    input { width: 100%; padding: 8px 12px; border-radius: 6px; color: #0f172a; }
+    .helptext, ul.errorlist { color: #94a3b8; font-size: 0.75rem; margin-top: 4px; }
+</style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex items-center justify-center p-6">
+    <div class="w-full max-w-md bg-slate-900 p-8 rounded-xl border border-slate-800 space-y-6">
+        <h1 class="text-2xl font-bold text-emerald-400">Brand Login</h1>
+        <form method="POST" class="space-y-4">
+            {% csrf_token %}
+            <div class="space-y-3 text-slate-900">{{ form.as_p }}</div>
+            <button type="submit" class="w-full bg-emerald-500 text-slate-950 font-bold py-2.5 rounded-lg">Log In</button>
+        </form>
+        <p class="text-sm text-slate-400">New brand? <a href="/signup/" class="text-emerald-400 underline">Create an account</a></p>
+    </div>
+</body>
+</html>

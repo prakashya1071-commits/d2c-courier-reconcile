@@ -1,0 +1,4 @@
+order_id,billed_weight_kg,shipping_charged,cod_remitted
+ORD101,1.5,140,1200
+ORD102,1.0,90,0
+ORD103,0.5,60,800
