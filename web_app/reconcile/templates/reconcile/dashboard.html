@@ -31,6 +31,11 @@
             <button type="submit" name="action" value="audit" class="bg-emerald-500 text-slate-950 font-bold px-4 py-2 rounded-lg">Run Audit</button>
             <button type="submit" name="action" value="download" class="bg-indigo-600 text-white font-bold px-4 py-2 rounded-lg ml-2">Download Dispute Excel</button>
         </form>
+        <div class="mt-4 flex gap-4 text-xs text-sky-400">
+            <a href="{% url 'sample_orders' %}" class="underline hover:text-sky-300">Download Sample Orders CSV</a>
+            <a href="{% url 'sample_courier' %}" class="underline hover:text-sky-300">Download Sample Courier CSV</a>
+        </div>
+
         {% if error %}
             <div class="mt-6 p-4 bg-rose-950/80 border border-rose-500 text-rose-200 rounded-xl">
                 {{ error }}

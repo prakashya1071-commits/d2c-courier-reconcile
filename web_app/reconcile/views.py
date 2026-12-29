@@ -78,3 +78,28 @@ def signup(request):
     else:
         form = UserCreationForm()
     return render(request, "registration/signup.html", {"form": form})
+def download_sample_orders(request):
+    csv_data = (
+        "Channel Order ID,Weight (kg),Order Total\n"
+        "ORD-101,0.4,1200\n"
+        "ORD-102,0.8,1850\n"
+        "ORD-103,0.3,950\n"
+        "ORD-104,1.2,2400\n"
+        "ORD-105,0.5,1500\n"
+    )
+    response = HttpResponse(csv_data, content_type="text/csv")
+    response["Content-Disposition"] = 'attachment; filename="sample_orders.csv"'
+    return response
+
+def download_sample_courier(request):
+    csv_data = (
+        "Channel Order ID,Charged Weight,Remitted Amount\n"
+        "ORD-101,0.9,1200\n"
+        "ORD-102,0.8,1850\n"
+        "ORD-103,0.3,0\n"
+        "ORD-104,2.1,2400\n"
+        "ORD-105,0.5,1500\n"
+    )
+    response = HttpResponse(csv_data, content_type="text/csv")
+    response["Content-Disposition"] = 'attachment; filename="sample_courier_bill.csv"'
+    return response
