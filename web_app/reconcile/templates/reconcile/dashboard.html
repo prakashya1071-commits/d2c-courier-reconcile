@@ -40,14 +40,16 @@
         <div class="mt-6 p-6 bg-slate-900 rounded-xl border border-slate-800">
         {% if results %}
             <h2>Audit Results</h2>
+            <p>Weight Overcharge Amount: ₹{{ results.weight_overcharge_rs }}</p>
+            <p class="text-xl font-bold text-emerald-400 mt-2">Total Recoverable Money: ₹{{ results.total_recoverable }}</p>
             <p>Weight Discrepancy Orders: {{ results.weight_discrepancies }}</p>
-            <p>Missing COD Amount: {{ results.missing_cod }}</p>
+            <p>Missing COD Amount: ₹{{ results.missing_cod }}</p>
         {% endif %}
     </div>    
         <div class="mt-6 p-6 bg-slate-900 rounded-xl border border-slate-800">
         <h2>Past Audit History</h2>
         {% for audit in past_audits %}
-        <p>{{ audit.created_at }} | Orders: {{ audit.total_orders }} | Weight Overcharges: {{ audit.weight_discrepancies }} | Missing COD: ₹{{ audit.missing_cod }}</p>
+        <p>{{ audit.created_at }} | Orders: {{ audit.total_orders }} | Weight Overcharges: {{ audit.weight_discrepancies }} | Missing COD: ₹{{ audit.missing_cod }} | Weight Overcharge: ₹{{ audit.weight_overcharge_rs }}</p>
         {% endfor %}
     </div>
 </body>

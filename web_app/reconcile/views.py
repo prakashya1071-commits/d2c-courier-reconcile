@@ -1,3 +1,4 @@
+import math
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.shortcuts import render, redirect
@@ -42,6 +43,10 @@ def dashboard(request):
                 raise ValueError(f"Missing columns: {', '.join(missing)}")
             overweight_count = len(df[df["billed_weight_kg"] > df["actual_weight_kg"]])
             df["cod_diff"] = df["cod_expected"] - df["cod_remitted"]
+            actual_slabs = (df["actual_weight_kg"] / 0.5).apply(math.ceil)
+            billed_slabs = (df["billed_weight_kg"] / 0.5).apply(math.ceil)
+            extra_slabs = (billed_slabs - actual_slabs).clip(lower=0)
+            df["weight_overcharge_rs"] = extra_slabs * 40
             disputes_df = df[(df["billed_weight_kg"] > df["actual_weight_kg"]) | (df["cod_diff"] > 0)]
             if request.POST.get("action") == "download":
                 response = HttpResponse(
@@ -52,8 +57,10 @@ def dashboard(request):
                 return response
 
             missing_cod = df["cod_diff"].sum()
-            AuditRun.objects.create(total_orders=len(df), user=request.user, weight_discrepancies=overweight_count, missing_cod=missing_cod)
-            results = {"weight_discrepancies": overweight_count, "missing_cod": missing_cod}
+            weight_overcharge_total = df["weight_overcharge_rs"].sum()
+            total_recoverable = weight_overcharge_total + missing_cod
+            AuditRun.objects.create(weight_overcharge_rs=weight_overcharge_total, total_orders=len(df), user=request.user, weight_discrepancies=overweight_count, missing_cod=missing_cod)
+            results = {"weight_overcharge_rs": weight_overcharge_total, "total_recoverable": total_recoverable, "weight_discrepancies": overweight_count, "missing_cod": missing_cod}
         except Exception as e:
             error = f"Upload failed: {e}"
 
