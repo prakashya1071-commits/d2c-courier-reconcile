@@ -5,7 +5,6 @@ from django.shortcuts import render, redirect
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 from .models import AuditRun
-import pandas as pd
 
 
 def normalize_columns(df):
@@ -32,6 +31,7 @@ def dashboard(request):
     error = None
     if request.method == "POST":
         try:
+            import pandas as pd
             orders_df = pd.read_csv(request.FILES["orders_file"])
             courier_df = pd.read_csv(request.FILES["courier_file"])
             orders_df = normalize_columns(orders_df)
