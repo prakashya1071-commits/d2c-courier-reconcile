@@ -16,7 +16,7 @@
         </div>
 
         <h1 class="text-3xl font-bold text-emerald-400">D2C Courier & COD Reconciliation</h1>
-        <p class="text-slate-400 mt-2">Upload your Shiprocket/Delhivery billing sheet and Order export to catch weight overcharges & missing COD.</p>
+        <p class="text-slate-400 mt-2">Upload your Shiprocket/Delhivery billing sheet, weight overcharges, RTO billing errors, missing COD and Order export to catch weight overcharges & missing COD.</p>
     </div>
             <form method="POST" enctype="multipart/form-data" class="mt-6 p-6 bg-slate-900 rounded-xl border border-slate-800 space-y-4">
             {% csrf_token %} 
@@ -49,12 +49,13 @@
             <p class="text-xl font-bold text-emerald-400 mt-2">Total Recoverable Money: ₹{{ results.total_recoverable }}</p>
             <p>Weight Discrepancy Orders: {{ results.weight_discrepancies }}</p>
             <p>Missing COD Amount: ₹{{ results.missing_cod }}</p>
+            <p>RTO Overcharge Amount: ₹{{ results.rto_overcharge_rs }}</p>
         {% endif %}
     </div>    
         <div class="mt-6 p-6 bg-slate-900 rounded-xl border border-slate-800">
         <h2>Past Audit History</h2>
         {% for audit in past_audits %}
-        <p>{{ audit.created_at }} | Orders: {{ audit.total_orders }} | Weight Overcharges: {{ audit.weight_discrepancies }} | Missing COD: ₹{{ audit.missing_cod }} | Weight Overcharge: ₹{{ audit.weight_overcharge_rs }}</p>
+        <p>{{ audit.created_at }} | Orders: {{ audit.total_orders }} | Weight Overcharges: {{ audit.weight_discrepancies }} | Missing COD: ₹{{ audit.missing_cod }} | Weight Overcharge: ₹{{ audit.weight_overcharge_rs }} | RTO Overcharge: ₹{{ audit.rto_overcharge_rs }}</p>
         {% endfor %}
     </div>
 </body>
